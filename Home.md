@@ -1,0 +1,6 @@
+# Dokumentacja projektu na laboratorium nr 1 z przedmiotu ANRO
+Celem projektu było skonfigurowanie oprogramowania ROS i stworzenie programu do sterowania żółwiem.
+
+Po przeprowadzeniu procesu konfiguracji zgodnie z przewodnikiem ROS stworzono program, który znajduje się w tym repozytorium. Służy on do sterowania żółwiem, jednak powinien zapewnić sterowanie poprzez użycie innych klawiszy niż w przewodniku.
+
+Program składa się z 1 pliku źródłowego turtle_keyboard_kontroller.py, gdzie na początku za pomocą klasy Listener wykonuje się czytanie klawiszy, które użytkownik wciśnie i one będą służyły do sterowania. Jeżeli coś na tym etapie się nie powiedzie, program uzupełni listę klawiszy o odpowiedni z domyślnych : 'w','s','a' lub 'd'. Po przypisaniu odpowiednich wartości klawiszom, program czyta, jaki klawisz został wciśnięty na klawiaturze i jeśli jest jednym z klawiszy sterujących, odpowiednio porusza żółwiem. Ponadto użyto klasy Publisher, która systematycznie publikuje informacje na temat aktualnej prędkości żółwia.
