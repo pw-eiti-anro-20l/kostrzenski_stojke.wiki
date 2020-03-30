@@ -3,6 +3,12 @@ Celem projektu było skonfigurowanie oprogramowania ROS i stworzenie programu do
 
 Po przeprowadzeniu procesu konfiguracji zgodnie z przewodnikiem ROS stworzono program, który znajduje się w tym repozytorium. Służy on do sterowania żółwiem, jednak powinien zapewnić sterowanie poprzez użycie innych klawiszy niż w przewodniku.
 
+Aby uruchomić program należy:
+1. W terminalu w przestrzeni roboczej ROSa wywołać komendę `catkin_make`
+2. Następnie ustawić źródło : `Source ./devel/setup.bash
+3. Włączyć drugi terminal i w nim włączyć roscore komendą `roscore `
+4. Uruchomić program w pierwszym terminalu komendą `roslaunch lab_1 turtlekeyboard.launch`
+
 ## Pliki źródłowe
 ###  turtle_keyboard_kontroller.py
 
