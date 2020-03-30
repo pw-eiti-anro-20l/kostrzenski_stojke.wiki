@@ -27,3 +27,7 @@ Tworzy obiekt klasy `Listener` do pobierania informacji o wciśnięciu klawiszy 
 
 ### turtlekeyboard.launch
 Ten plik znajdujący się w katalogu _launch_ tworzy 2 węzły : "sim" odpowiedzialny za wyświetlanie żółwia w symulatorze oraz "controller", w którym zawarty jest serwer parametrów wymaganych do sterowania żółwiem.
+
+## Schemat struktury systemu
+Przez temat `/turtle1/cmd_vel` od węzła `/controller` do węzła `/sim` jest przesyłana wiadomość typu `Twist`.
+![rosgraph](https://user-images.githubusercontent.com/56699026/77896674-ef9e6a80-7278-11ea-806f-c42841c3aaa0.png)
