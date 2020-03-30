@@ -7,7 +7,8 @@ Aby uruchomić program należy:
 1. W terminalu w przestrzeni roboczej ROSa wywołać komendę `catkin_make`
 2. Następnie ustawić źródło : `source ./devel/setup.bash`
 3. Włączyć drugi terminal i w nim włączyć roscore komendą `roscore `
-4. Uruchomić program w pierwszym terminalu komendą `roslaunch lab_1 turtlekeyboard.launch`
+4. Uruchomić program w pierwszym terminalu komendą `roslaunch lab_1 turtlekeyboard.launch`.
+
 Jeżeli wystąpi błąd ’no module found pynput.Keyboard’ należy ściągnąć bibliotekę komendą `pip install pynput` 
 
 ## Pliki źródłowe
