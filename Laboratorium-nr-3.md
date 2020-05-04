@@ -22,9 +22,24 @@ Plik składa się z 2 funkcji : `check()`, która odpowiada za sprawdzanie, czy 
 ## Wykres
 ![](https://user-images.githubusercontent.com/18964478/80930453-f4909580-8db3-11ea-9697-6975c521baa1.png)
 
-# Testy
+## Testy
 Wystawiane wartości stawów zostały porównane z oryginalnym modelem robota. Obliczona końcówka została przedstawiona odpowiednio zwiększonym znacznikiem osi. Zmiana wysyłanej wiadomości powoduje poprawne przesuwanie znacznika:
 
 ![](https://user-images.githubusercontent.com/18964478/80930456-f8241c80-8db3-11ea-8639-4ddd723d551a.png)
 
 ![](https://user-images.githubusercontent.com/18964478/80930457-f8241c80-8db3-11ea-8650-fe0f5f6f230a.png)
+
+Testy przeprowadzono także przy użyciu narzędzia `rqt_plot`. Przebiegi wyglądają następująco. Jak widać, korelacja przebiegów potwierdza poprawność implementacji:
+
+![](https://user-images.githubusercontent.com/18964478/80956004-a190ff80-8e00-11ea-846b-64a936a0ce21.png)
+
+![](https://user-images.githubusercontent.com/18964478/80955996-9e960f00-8e00-11ea-9315-74fec572b80f.png)
+
+![](https://user-images.githubusercontent.com/18964478/80956003-a05fd280-8e00-11ea-9eef-84f9dc7969e3.png)
+
+Testy ograniczeń przeprowadzono wymuszając mniejszy zakres ruchu w górę do 0.5. Wtedy wizualizacja w RVIZie pokazuje, że jeden znacznik został zablokowany na danej wysokości:
+
+![](https://user-images.githubusercontent.com/18964478/80956226-182dfd00-8e01-11ea-9d8f-b56471a0bd78.png)
+
+ograniczenie widać także na przebiegu gdzie około 75 sekundy `/geometry_msgs/pose/position/x` zostało ograniczone do danej wartości:
+![](https://user-images.githubusercontent.com/18964478/80956003-a05fd280-8e00-11ea-9eef-84f9dc7969e3.png)
