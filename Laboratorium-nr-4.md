@@ -1,6 +1,6 @@
 # Dokumentacja z laboratorium nr 4 na przedmiot ANRO
 Aby uruchomić program należy:
-1. W terminalu w katalogu lab_4 ustawić pliki na wykonywalne: \n
+1. W terminalu w katalogu lab_4 ustawić pliki na wykonywalne: <br>
 `chmod +x jint.py`
 `chmod +x oint.py`
 2. W kolejnym terminalu w katalogu catkin_ws ustawić źródło: `source ./devel/setup.bash`
