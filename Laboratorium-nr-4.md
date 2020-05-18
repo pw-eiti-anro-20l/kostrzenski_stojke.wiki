@@ -43,8 +43,9 @@ Testy przeprowadzono dla tego samego ruchu robota przy interpolacji liniowej i n
 ![test_linear_jint_030507](https://user-images.githubusercontent.com/56699026/82186357-03fefb00-98eb-11ea-8908-093321b19b2f.png)
 Interpolacja nieliniowa
 ![test_nonlinear_jint_030507](https://user-images.githubusercontent.com/56699026/82186795-adde8780-98eb-11ea-9df2-abeef26777cd.png)
-
+Jak widać na powyższych wykresach, obie metody interpolacji w przypadku tego robota płynnie i bez dużych błędów odwzorowują zadaną pozycję manipulatora.
 ## paths.py
 ### Opis
 Plik składa się z klasy path_drawer() i jej inicjalizacji. Klasa zawiera Publisher i Subscriber, które umożliwiają rysowanie trajektorii ruchu robota. Funkcja obliczające macierze przejść jest analogiczna do algorytmu zastosowanego w laboratorium nr 3.
-
+## Wnioski
+Obie metody interpolacji (`jint`,`oint`) skutecznie spełniają swoje funkcje. Dzięki temu, że jint jest wykonywany w przestrzeni konfiguracyjnej, dodane zostały ograniczenia, które pomagają w rzeczywistym odwzorowaniu ruchu robota.
