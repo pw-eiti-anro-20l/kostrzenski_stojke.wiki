@@ -36,7 +36,7 @@ Wartości poszczególnych współrzędnych widać na poniższym przebiegu. Dodat
 Plik składa się z funkcji `interpol` oraz inicjalizacji. W inicjalizacji tworzy się węzeł, Publisher oraz Service do sterowania układem. Do programu importuje się parametry z pliku Jint.srv, w którym zapisane są odpowiednie wejścia i wyjście interpolacji. <br>
 Funkcja `interpol()` oczekuje na otrzymanie zapytania do serwisu od użytkownika. Następnie oblicza trajektorię na podstawie wartości dostarczonych przez użytkownika metodą liniową bądź nieliniową i wysyła temat do RVIZ.
 ### Testy
-Testy przeprowadzono dla tego samego ruchu robota przy interpolacji liniowej i nieliniowej. Wyniki przedstawiono poniżej:
+Testy przeprowadzono dla tego samego ruchu robota przy interpolacji liniowej i nieliniowej. Do wysłania polecenia ruchu robota użyto komendy `rosservice call /int -- <x> <y> <z> <time> <iflin>` Wyniki przedstawiono poniżej:
 <br> Interpolacja liniowa
 ![test_linear_jint_030507](https://user-images.githubusercontent.com/56699026/82186357-03fefb00-98eb-11ea-8908-093321b19b2f.png)
 Interpolacja nieliniowa
