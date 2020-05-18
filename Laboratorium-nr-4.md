@@ -12,7 +12,7 @@ lub <br>
 
 ## oint.py
 ### Opis
-lik składa się na definicję klasy oraz jej inicjalizację. W konstruktorze `__init__(self)` następuje podstawowa konfiguracja węzła czyli:
+Plik składa się na definicję klasy oraz jej inicjalizację. W konstruktorze `__init__(self)` następuje podstawowa konfiguracja węzła czyli:
 * inicjalizacja początkowych wartości pozycji, orientacji układu
 * określenie częstotliwości obliczania kolejnych kroków interpolacji
 * inicjalizacja węzła
@@ -20,6 +20,15 @@ lik składa się na definicję klasy oraz jej inicjalizację. W konstruktorze `_
 * inicjalizacja serwisu
 
 Funkcja `validate_message()` sprawdza poprawność zapytania wykonanego do serwisu. Funkcja `create_interpolation(self, data)` jest wywoływana w odpowiedzi na wykonanie zapytania do serwisu. W niej następuje kolejne obliczanie kroków interpolacji liniowej układu oraz wysłanie ich na odpowiedni temat do RVIZa. Dodatkowo wykreślamy pokonaną przez układ ścieżkę.
+
+## jint.py
+### Opis
+Plik składa się z funkcji `interpol` oraz inicjalizacji. W inicjalizacji tworzy się węzeł, Publisher oraz Service to sterowania układem. Do programu importuje się parametry z pliku Jint.srv, w którym zapisane są odpowiednie wejścia i wyjście interpolacji. <br>
+Funkcja `interpol()` oblicza trajektorię na podstawie wartości dostarczonych przez użytkownika metodą liniową bądź nieliniową i wysyła na konsolę informację o powodzeniu ruchu robota.
+
+## paths.py
+### Opis
+Plik składa się z klasy path_drawer() i jej inicjalizacji. Klasa zawiera Publisher i Subscriber, które umożliwiają rysowanie trajektorii ruchu robota. Funkcja obliczające macierze przejść jest analogiczna do algorytmu zastosowanego w laboratorium nr 3.
 
 ### Wykres
 ![lab4_wykres](https://user-images.githubusercontent.com/18964478/82158926-35e07500-988b-11ea-80d5-67f2c9e75f49.png)
