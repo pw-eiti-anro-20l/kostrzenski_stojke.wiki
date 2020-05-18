@@ -20,7 +20,8 @@ Plik składa się na definicję klasy oraz jej inicjalizację. W konstruktorze `
 * inicjalizacja serwisu
 
 Funkcja `validate_message()` sprawdza poprawność zapytania wykonanego do serwisu. Funkcja `create_interpolation(self, data)` jest wywoływana w odpowiedzi na wykonanie zapytania do serwisu. W niej następuje kolejne obliczanie kroków interpolacji liniowej układu oraz wysłanie ich na odpowiedni temat do RVIZa. Dodatkowo wykreślamy pokonaną przez układ ścieżkę.
-
+### Wykres
+![lab4_wykres](https://user-images.githubusercontent.com/18964478/82158926-35e07500-988b-11ea-80d5-67f2c9e75f49.png)
 ## jint.py
 ### Opis
 Plik składa się z funkcji `interpol` oraz inicjalizacji. W inicjalizacji tworzy się węzeł, Publisher oraz Service to sterowania układem. Do programu importuje się parametry z pliku Jint.srv, w którym zapisane są odpowiednie wejścia i wyjście interpolacji. <br>
