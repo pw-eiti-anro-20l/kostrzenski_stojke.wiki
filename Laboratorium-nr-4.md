@@ -8,7 +8,8 @@ Aby uruchomić program należy:
 4. Wrócić do terminala z punktu 1. i włączyć jeden z interpolatorów: <br>
 `rosrun lab_4 jint.py`<br>
 lub <br> 
-`rosrun lab_4 oint.py`
+`rosrun lab_4 oint.py`<br>
+W przypadku użycia `jint.py` należy w oddzielnym terminalu uruchomić program `paths.py` do śledzenia ruchu robota.
 
 ## oint.py
 ### Opis
