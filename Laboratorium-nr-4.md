@@ -23,10 +23,18 @@ Plik składa się na definicję klasy oraz jej inicjalizację. W konstruktorze `
 Funkcja `validate_message()` sprawdza poprawność zapytania wykonanego do serwisu. Funkcja `create_interpolation(self, data)` jest wywoływana w odpowiedzi na wykonanie zapytania do serwisu. W niej następuje kolejne obliczanie kroków interpolacji liniowej układu oraz wysłanie ich na odpowiedni temat do RVIZa. Dodatkowo wykreślamy pokonaną przez układ ścieżkę.
 ### Wykres
 ![lab4_wykres](https://user-images.githubusercontent.com/18964478/82158926-35e07500-988b-11ea-80d5-67f2c9e75f49.png)
+
+### Testy
+Testy przeprowadzono wywołując serwis dla kilku różnych pozycji według instrukcji:
+`rosservice call /oint_srv_control -- <x> <y> <z> <qx> <qy> <qz> <qw> <t>`
+Wartości poszczególnych współrzędnych widać na poniższym przebiegu. Dodatkowo została zamieszczona przez układ ścieżka w środowisku RVIZ:
+
+![lab4_plot](https://user-images.githubusercontent.com/18964478/82158965-8788ff80-988b-11ea-9b1a-0e4c7030edec.png)
+![lab4](https://user-images.githubusercontent.com/18964478/82158966-88ba2c80-988b-11ea-9213-cfb93eb0d34d.png)
 ## jint.py
 ### Opis
-Plik składa się z funkcji `interpol` oraz inicjalizacji. W inicjalizacji tworzy się węzeł, Publisher oraz Service to sterowania układem. Do programu importuje się parametry z pliku Jint.srv, w którym zapisane są odpowiednie wejścia i wyjście interpolacji. <br>
-Funkcja `interpol()` oblicza trajektorię na podstawie wartości dostarczonych przez użytkownika metodą liniową bądź nieliniową i wysyła na konsolę informację o powodzeniu ruchu robota.
+Plik składa się z funkcji `interpol` oraz inicjalizacji. W inicjalizacji tworzy się węzeł, Publisher oraz Service do sterowania układem. Do programu importuje się parametry z pliku Jint.srv, w którym zapisane są odpowiednie wejścia i wyjście interpolacji. <br>
+Funkcja `interpol()` oczekuje na otrzymanie zapytania do serwisu od użytkownika. Następnie oblicza trajektorię na podstawie wartości dostarczonych przez użytkownika metodą liniową bądź nieliniową i wysyła temat do RVIZ.
 ### Testy
 Testy przeprowadzono dla tego samego ruchu robota przy interpolacji liniowej i nieliniowej. Wyniki przedstawiono poniżej:
 <br> Interpolacja liniowa
@@ -38,13 +46,3 @@ Interpolacja nieliniowa
 ### Opis
 Plik składa się z klasy path_drawer() i jej inicjalizacji. Klasa zawiera Publisher i Subscriber, które umożliwiają rysowanie trajektorii ruchu robota. Funkcja obliczające macierze przejść jest analogiczna do algorytmu zastosowanego w laboratorium nr 3.
 
-### Wykres
-![lab4_wykres](https://user-images.githubusercontent.com/18964478/82158926-35e07500-988b-11ea-80d5-67f2c9e75f49.png)
-
-### Testy
-Testy przeprowadzono wywołując serwis dla kilku różnych pozycji według instrukcji:
-`rosservice call /oint_srv_control -- <x> <y> <z> <qx> <qy> <qz> <qw> <t>`
-Wartości poszczególnych współrzędnych widać na poniższym przebiegu. Dodatkowo została zamieszczona przez układ ścieżka w środowisku RVIZ:
-
-![lab4_plot](https://user-images.githubusercontent.com/18964478/82158965-8788ff80-988b-11ea-9b1a-0e4c7030edec.png)
-![lab4](https://user-images.githubusercontent.com/18964478/82158966-88ba2c80-988b-11ea-9213-cfb93eb0d34d.png)
