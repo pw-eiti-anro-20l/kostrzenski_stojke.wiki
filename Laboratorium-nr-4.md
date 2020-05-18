@@ -30,6 +30,8 @@ Testy przeprowadzono wywołując serwis dla kilku różnych pozycji według inst
 Wartości poszczególnych współrzędnych widać na poniższym przebiegu. Dodatkowo została zamieszczona przez układ ścieżka w środowisku RVIZ:
 
 ![lab4_plot](https://user-images.githubusercontent.com/18964478/82158965-8788ff80-988b-11ea-9b1a-0e4c7030edec.png)
+Momenty załamania prostych odpowiadają konkretnym wywołaniom serwisu. Jak można zauważyć od tych momentów następuje liniowa zmiana wartości konkretnych zmiennych pozycji oraz orientacji. Po tym, następuje stabilizacja zmiennych do czasu wywołania kolejnego zapytania do serwisu. Wszystkie zmienne zmieniają się w tym samym czasie oraz wszystkie liniowo. Odpowiada to poprawnie zaimplementowanej interpolacji liniowej.
+
 ![lab4](https://user-images.githubusercontent.com/18964478/82158966-88ba2c80-988b-11ea-9213-cfb93eb0d34d.png)
 ## jint.py
 ### Opis
@@ -49,3 +51,5 @@ Jak widać na powyższych wykresach, obie metody interpolacji w przypadku tego r
 Plik składa się z klasy path_drawer() i jej inicjalizacji. Klasa zawiera Publisher i Subscriber, które umożliwiają rysowanie trajektorii ruchu robota. Funkcja obliczające macierze przejść jest analogiczna do algorytmu zastosowanego w laboratorium nr 3.
 ## Wnioski
 Obie metody interpolacji (`jint`,`oint`) skutecznie spełniają swoje funkcje. Dzięki temu, że jint jest wykonywany w przestrzeni konfiguracyjnej, dodane zostały ograniczenia, które pomagają w rzeczywistym odwzorowaniu ruchu robota.
+
+Obie metody działają podobnie, ale mają inne zastosowania. `jint` jest ściśle powiązany ze strukturą manipulatora, działa w przestrzeni i względem poszczególnych członów. `oint` ma bardziej ogólne zastosowanie - służy do interpolacji ogólnych układów w przestrzeni kartezjańskiej.
