@@ -31,6 +31,7 @@ Testy przeprowadzono dla tego samego ruchu robota przy interpolacji liniowej i n
 <br> Interpolacja liniowa
 ![test_linear_jint_030507](https://user-images.githubusercontent.com/56699026/82186357-03fefb00-98eb-11ea-8908-093321b19b2f.png)
 Interpolacja nieliniowa
+![test_nonlinear_jint_030507](https://user-images.githubusercontent.com/56699026/82186795-adde8780-98eb-11ea-9df2-abeef26777cd.png)
 
 ## paths.py
 ### Opis
