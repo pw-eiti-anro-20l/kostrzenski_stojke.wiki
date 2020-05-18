@@ -26,6 +26,11 @@ Funkcja `validate_message()` sprawdza poprawność zapytania wykonanego do serwi
 ### Opis
 Plik składa się z funkcji `interpol` oraz inicjalizacji. W inicjalizacji tworzy się węzeł, Publisher oraz Service to sterowania układem. Do programu importuje się parametry z pliku Jint.srv, w którym zapisane są odpowiednie wejścia i wyjście interpolacji. <br>
 Funkcja `interpol()` oblicza trajektorię na podstawie wartości dostarczonych przez użytkownika metodą liniową bądź nieliniową i wysyła na konsolę informację o powodzeniu ruchu robota.
+### Testy
+Testy przeprowadzono dla tego samego ruchu robota przy interpolacji liniowej i nieliniowej. Wyniki przedstawiono poniżej:
+<br> Interpolacja liniowa
+![test_linear_jint_030507](https://user-images.githubusercontent.com/56699026/82186357-03fefb00-98eb-11ea-8908-093321b19b2f.png)
+Interpolacja nieliniowa
 
 ## paths.py
 ### Opis
