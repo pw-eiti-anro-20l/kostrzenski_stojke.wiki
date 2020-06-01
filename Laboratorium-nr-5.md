@@ -29,18 +29,27 @@ Usługa `ocmd` lub `ocmd_rect` wysyła wywołanie do `oint`, gdzie publikowana p
 
 ## Testy
 Testy przeprowadzono wywołując dla manipulatora kolejne przykładowe trajektorie. W przedstawionych poniżej przypadkach są to elipsa oraz kwadrat. Jak można zauważyć, wszystkie pozycje są cykliczne interpolowane. Dla elipsy pojedyncze pozycje są widoczne jako sinusoidy, dla kwadratu są to linie proste. Dodatkowo, pomiędzy przejściami między interpolacjami widać płynne przejście. Najpierw manipulator doprowadzany jest do pozycji początkowej, a potem dopiero sterowany według algorytmu. Zapobiega to skokowym zmianom pozycji, które są fizycznie niemożliwe do zrealizowania.<br>
+
+Punkty **(2)** i **(5)** na wykresie przedstawiają płynne przejście między trajektorią kwadratu, a trajektorią elipsy.
+
+Punkty **(4)** i **(6)** na wykresie przedstawiają płynne przejście między trajektorią elipsy, a kwadratu.
+
+Pewnym zjawiskiem widocznym na wykresach są dziwne zakłócenia oznaczone jako punkty **(1)** i **(3)**. Wynikają one z niepoprawnego działania `rqt_plot`. Przy dużym obciążeniu komputera występują właśnie tego rodzaju zakłócenia. Nie przedstawiają one rzeczywistego ruchu manipulatora, tylko błędy w działaniu narzędzia mierzącego.
+
 ![ros1](https://user-images.githubusercontent.com/18964478/83366015-a7044a00-a3ac-11ea-9d6d-d84571956644.png)
+![ros2](https://user-images.githubusercontent.com/18964478/83395569-d5a91180-a3fa-11ea-9790-4e83b019419b.png)
+![ros3](https://user-images.githubusercontent.com/18964478/83395571-d641a800-a3fa-11ea-949a-f3cb3b8b563b.png)
 ### <br>Dla tematu `oint` (oś x - czas, oś y - pozycja w układzie współrzędnych):
 Wykres 1. Ruch po prostokącie na temacie `oint`
 ![plot1](https://user-images.githubusercontent.com/18964478/83366030-b5526600-a3ac-11ea-9a1c-4c8eea97a9e9.png)
 Wykres 2. Zmiana ruchu po prostokącie na ruch po elipsie
-![plot2](https://user-images.githubusercontent.com/18964478/83366031-b6839300-a3ac-11ea-854e-46f80d1b8372.png)
+![w1](https://user-images.githubusercontent.com/18964478/83395574-d6da3e80-a3fa-11ea-8185-11f8cd5120d2.png)
 Wykres 3. Ruch po elipsie na temacie `oint`
-![plot3](https://user-images.githubusercontent.com/18964478/83366032-b7b4c000-a3ac-11ea-82ca-bfcc4c5661e2.png)
+![w2](https://user-images.githubusercontent.com/18964478/83395578-d772d500-a3fa-11ea-9cf3-8a42c93c50db.png)
 ### <br>Dla tematu `joint_states` (oś x - czas, oś y - względna pozycja członów robota):
 Wykres 4. Ruch po prostokącie na temacie `joint_states`
 ![p1](https://user-images.githubusercontent.com/18964478/83366236-fc8d2680-a3ad-11ea-81b2-c33224e146a3.png)
 Wykres 5. Zmiana ruchu po prostokącie na ruch po elipsie
-![p2](https://user-images.githubusercontent.com/18964478/83366233-fb5bf980-a3ad-11ea-8089-dd825688271c.png)
+![w3](https://user-images.githubusercontent.com/18964478/83395580-d772d500-a3fa-11ea-8e69-66741045ae8d.png)
 Wykres 6. Ruch po elipsie na temacie `joint_states`
-![p3](https://user-images.githubusercontent.com/18964478/83366234-fbf49000-a3ad-11ea-8584-c1ef7f1fd6af.png)
+![w4](https://user-images.githubusercontent.com/18964478/83395581-d80b6b80-a3fa-11ea-88fb-04e3bd712b9c.png)
