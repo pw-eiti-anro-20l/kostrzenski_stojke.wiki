@@ -31,3 +31,5 @@ Testy przeprowadzono wywołując dla manipulatora kolejne przykładowe trajektor
 Plik składa się z klasy `circle()`, która cyklicznie propaguje ruch po elipsie, uwzględniając ruch robota. Wewnątrz klasy ustawione jest oczekiwanie na serwis sterujący pozycją robota, aby ruch po elipsie był powiązany z ruchem końcówki.
 ## ocmd_rect.py
 Program jest analogiczny do tego w pliku `ocmd.py`, tylko ruch przebiega po prostokącie. Jego ruch odbywa się zgodnie z daną regułą: najpierw wykonuje się ruch po osi x do momentu osiągnięcia wartości granicznej, a następnie tak samo porusza się końcówka po osiach y oraz z jednocześnie. 
+## Struktura systemu
+Usługa `ocmd` lub `ocmd_rect` wysyła wywołanie do `oint`, gdzie publikowana pozycja jest publikowana na temacie w RVIZ oraz do obliczeń odwrotnej kinematyki. Następnie `ikin` (odwrotna kinematyka) publikuje pozycję na `robot_state_publisher`. Ostatecznie stamtąd otrzymana konfiguracja jest publikowana w RVIZ.
