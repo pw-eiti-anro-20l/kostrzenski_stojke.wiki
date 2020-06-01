@@ -15,10 +15,19 @@ lub
 ### Opis
 Plik składa się na prostą inicjalizację węzła ROS a następnie zaczęcie nasłuchu na temat `/oint`. Funkcja 'handle_inversion' zajmuje się zagadnieniem odwróconej kinematyki dla zadanego manipulatora. Na początku wyjmuję zadane współrzędne końcówki. Potem sprawdzam czy zadane współrzędne mieszczą się w możliwym zasięgu działania manipulatora. Dalej buduję odpowiedni obiekt typu `JointState`, tam obliczam pozycję każdego stawu. Robot jest zbudowany w taki sposób, że zadanie odwróconej kinematyki jest względnie proste. We wzorze należy tylko uwzględnić długości członów manipulatora oraz odwrócenie jednego członu względem układu współrzędnych.
 
-### Wykres
-![graf](https://user-images.githubusercontent.com/18964478/83366047-d31fcb00-a3ac-11ea-9715-70082fc570e5.png)
+## ocmd.py
+### Opis
+Plik składa się z klasy `circle()`, która cyklicznie propaguje ruch po elipsie, uwzględniając ruch robota. Wewnątrz klasy ustawione jest oczekiwanie na serwis sterujący pozycją robota, aby ruch po elipsie był powiązany z ruchem końcówki.
+## ocmd_rect.py
+### Opis
+Program jest analogiczny do tego w pliku `ocmd.py`, tylko ruch przebiega po prostokącie. Jego ruch odbywa się zgodnie z daną regułą: najpierw wykonuje się ruch po osi x do momentu osiągnięcia wartości granicznej, a następnie tak samo porusza się końcówka po osiach y oraz z jednocześnie.
+## Wykres
+![graf](https://user-images.githubusercontent.com/18964478/83366047-d31fcb00-a3ac-11ea-9715-70082fc570e5.png)  
+## Struktura systemu
+Usługa `ocmd` lub `ocmd_rect` wysyła wywołanie do `oint`, gdzie publikowana pozycja jest publikowana na temacie w RVIZ oraz do obliczeń odwrotnej kinematyki. Następnie `ikin` (odwrotna kinematyka) publikuje pozycję na `robot_state_publisher`. Ostatecznie stamtąd otrzymana konfiguracja jest publikowana w RVIZ.
 
-### Testy
+
+## Testy
 Testy przeprowadzono wywołując dla manipulatora kolejne przykładowe trajektorie. W przedstawionych poniżej przypadkach są to elipsa oraz kwadrat. Jak można zauważyć, wszystkie pozycje są cykliczne interpolowane. Dla elipsy pojedyncze pozycje są widoczne jako sinusoidy, dla kwadratu są to linie proste. Dodatkowo, pomiędzy przejściami między interpolacjami widać płynne przejście. Najpierw manipulator doprowadzany jest do pozycji początkowej, a potem dopiero sterowany według algorytmu. Zapobiega to rwanym ruchom, niemożliwych fizycznie do zrealizowania.
 ![ros1](https://user-images.githubusercontent.com/18964478/83366015-a7044a00-a3ac-11ea-9d6d-d84571956644.png)
 ![plot1](https://user-images.githubusercontent.com/18964478/83366030-b5526600-a3ac-11ea-9a1c-4c8eea97a9e9.png)
@@ -27,9 +36,3 @@ Testy przeprowadzono wywołując dla manipulatora kolejne przykładowe trajektor
 ![p1](https://user-images.githubusercontent.com/18964478/83366236-fc8d2680-a3ad-11ea-81b2-c33224e146a3.png)
 ![p2](https://user-images.githubusercontent.com/18964478/83366233-fb5bf980-a3ad-11ea-8089-dd825688271c.png)
 ![p3](https://user-images.githubusercontent.com/18964478/83366234-fbf49000-a3ad-11ea-8584-c1ef7f1fd6af.png)
-## ocmd.py
-Plik składa się z klasy `circle()`, która cyklicznie propaguje ruch po elipsie, uwzględniając ruch robota. Wewnątrz klasy ustawione jest oczekiwanie na serwis sterujący pozycją robota, aby ruch po elipsie był powiązany z ruchem końcówki.
-## ocmd_rect.py
-Program jest analogiczny do tego w pliku `ocmd.py`, tylko ruch przebiega po prostokącie. Jego ruch odbywa się zgodnie z daną regułą: najpierw wykonuje się ruch po osi x do momentu osiągnięcia wartości granicznej, a następnie tak samo porusza się końcówka po osiach y oraz z jednocześnie. 
-## Struktura systemu
-Usługa `ocmd` lub `ocmd_rect` wysyła wywołanie do `oint`, gdzie publikowana pozycja jest publikowana na temacie w RVIZ oraz do obliczeń odwrotnej kinematyki. Następnie `ikin` (odwrotna kinematyka) publikuje pozycję na `robot_state_publisher`. Ostatecznie stamtąd otrzymana konfiguracja jest publikowana w RVIZ.
