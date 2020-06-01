@@ -32,7 +32,7 @@ Testy przeprowadzono wywołując dla manipulatora kolejne przykładowe trajektor
 ![ros1](https://user-images.githubusercontent.com/18964478/83366015-a7044a00-a3ac-11ea-9d6d-d84571956644.png)
 <br>Dla tematu `oint` (oś x - czas, oś y - pozycja w układzie współrzędnych):
 ![plot1](https://user-images.githubusercontent.com/18964478/83366030-b5526600-a3ac-11ea-9a1c-4c8eea97a9e9.png)
-Wykres 1. Ruch po prostokącie na temacie `oint`
+<p align="center">Wykres 1. Ruch po prostokącie na temacie `oint`</p>
 ![plot2](https://user-images.githubusercontent.com/18964478/83366031-b6839300-a3ac-11ea-854e-46f80d1b8372.png)
 Wykres 2. Zmiana ruchu po prostokącie na ruch po elipsie
 ![plot3](https://user-images.githubusercontent.com/18964478/83366032-b7b4c000-a3ac-11ea-82ca-bfcc4c5661e2.png)
