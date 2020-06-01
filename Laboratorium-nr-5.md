@@ -1,3 +1,16 @@
+# Dokumentacja na laboratorium nr 5
+Aby uruchomić program należy:
+
+1. W terminalu w katalogu lab_5 ustawić pliki na wykonywalne:
+`chmod +x ocmd.py`
+`chmod +x ocmd_rect.py`
+2. W kolejnym terminalu w katalogu catkin_ws ustawić źródło: `source devel/setup.bash`
+3. Wykonać komendę `roslaunch lab_5 circle.launch` bądż `roslaunch lab_5 rectangle.launch` (w zależności od rodzaju trajektorii).
+4. Uruchomić algorytm odwrotnej kinematyki w kolejnym terminalu: `rosrun lab_5 inv_kin.py`
+5. Wrócić do terminala z punktu 1. i włączyć odpowiednią trajektorię:
+`rosrun lab_5 ocmd.py`
+lub
+`rosrun lab_5 ocmd_rect.py`
 ## inv_kin.py
 ### Opis
 Plik składa się na prostą inicjalizację węzła ROS a następnie zaczęcie nasłuchu na temat `/oint`. Funkcja 'handle_inversion' zajmuje się zagadnieniem odwróconej kinematyki dla zadanego manipulatora. Na początku wyjmuję zadane współrzędne końcówki. Potem sprawdzam czy zadane współrzędne mieszczą się w możliwym zasięgu działania manipulatora. Dalej buduję odpowiedni obiekt typu `JointState`, tam obliczam pozycję każdego stawu. Robot jest zbudowany w taki sposób, że zadanie odwróconej kinematyki jest względnie proste. We wzorze należy tylko uwzględnić długości członów manipulatora oraz odwrócenie jednego członu względem układu współrzędnych.
@@ -14,3 +27,7 @@ Testy przeprowadzono wywołując dla manipulatora kolejne przykładowe trajektor
 ![p1](https://user-images.githubusercontent.com/18964478/83366236-fc8d2680-a3ad-11ea-81b2-c33224e146a3.png)
 ![p2](https://user-images.githubusercontent.com/18964478/83366233-fb5bf980-a3ad-11ea-8089-dd825688271c.png)
 ![p3](https://user-images.githubusercontent.com/18964478/83366234-fbf49000-a3ad-11ea-8584-c1ef7f1fd6af.png)
+## ocmd.py
+Plik składa się z klasy `circle()`, która cyklicznie propaguje ruch po elipsie, uwzględniając ruch robota. Wewnątrz klasy ustawione jest oczekiwanie na serwis sterujący pozycją robota, aby ruch po elipsie był powiązany z ruchem końcówki.
+## ocmd_rect.py
+Program jest analogiczny do tego w pliku `ocmd.py`, tylko ruch przebiega po prostokącie. Jego ruch odbywa się zgodnie z daną regułą: najpierw wykonuje się ruch po osi x do momentu osiągnięcia wartości granicznej, a następnie tak samo porusza się końcówka po osiach y oraz z jednocześnie. 
